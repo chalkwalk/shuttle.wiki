@@ -9,37 +9,77 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
 
 ## The screen
 
-- **The top line** (the title bar's start) names the focused track (`T1`, `[T1]` in track scope);
-  the stage's name under the chain row names the face: a stage's (`VOICE`) on SOUND, `SET` on the set.
-- **The title bar**: the song by its short form, two letters of each word of its name (`FaWi*`
-  for "Faded Wire", `*`: changes not saved yet; `new` before its first save), always the song you
-  hear, then the set: the running list's place (`C2/5`, `~` on a detour) and the song behind
-  (`>MeQu`, `60%` while it loads, `!` when cued), the tempo, the clock, the bar, the
-  CPU. It is green, amber or red by what fits (every track at its voice limit: under 75 % of a
-  block, up to 100 %, over); its lower edge is what plays now. `9/12%` on the right is the focused
-  track's share and the total, peaks.
+Every field has a fixed place; nothing moves or opens to push others aside. From the top:
+
+- **The top bar: the song and the transport.** Left, the song by its short form, two letters of
+  each word of its name (`FaWi*` for "Faded Wire", `*`: changes not saved yet; `new` before its
+  first save), always the song you hear; then, small, the set: the running list's place (`C2/5`,
+  `~` on a detour) and the song behind (`>MeQu`, `60%` while it loads, `!` when cued). Right:
+  REC's circle (below), PLAY's state (a triangle playing, a square stopped), bar.beat, the
+  tempo, the clock (`I` internal, `E` outside, crossed in red when lost) and, on batteries, the
+  battery. Its colour is the load: green all fits; yellow the estimate (every track at its voice
+  limit) over a block while what runs is fine; orangey yellow from 65 % of the CPU, reddy orange
+  from 85 %; red for a second after a late block or the governor's cut. A tick along its foot
+  marks the estimate.
+- **The track strip**, under it: a column a track, over its button: the track's level now (green,
+  amber near the top), a red line in its place when muted, the focused track framed white, a
+  latch a cyan edge along its top.
+- **The chain row**: the focused track's five stages as boxes, each named by its module (`>` the
+  focused stage, lit amber; cyan while SELECT chooses), one over each stage button.
+- **The side strips**, down the body's edges (not in track scope): on the left `M`, the master's
+  level, left and right, green, amber over -6 dB, red over -1 dB, with the peak held a moment
+  (1.5 s); on the right `%`, what plays now as blocks on the CPU's colour (amber from 65 %), ticks
+  at 50 and 75 %, the peak held 3 s.
 - **The chain row**: the focused track's five stages as boxes (`>` the focused stage, cyan while
-  TYPE chooses), one over each stage button.
-- **The stage's picture**: Euclid rings for `euclid`, rows of dots for `lanes` (a lane a row), seq's grid, the notes sounding for a voice,
-  levels for effects, the EQ's curve, the gain taken off by the compressor and limiters.
-- **Four cells** in line with encoders 1-4: the page's parameters. A bypassed stage's are dim.
-- **The status line** names what waits for the grid, what a question asks, and what the next press
-  does (`REC at the grid  OK: now`, `back: the take`). It is one line of 33 characters; a hint
-  (`NO: off`, `BACK: undo`) shows where it fits, and the host tests fail on any text wider.
+  SELECT chooses), one over each stage button.
+- **The stage's picture**, the width between the strips: what the module asks for on that page
+  (Euclid rings for `euclid`, rows of dots for `lanes`, seq's steps, an envelope's shape, a
+  sample's wave, seq2's notes), else the notes sounding for a voice, levels for effects, the EQ's
+  curve, the gain taken off by the compressor and limiters.
+- **The page row**, over the knobs: the module's pages by name, the shown one lit, and the
+  module's status word at its right (macro's model, seq's mode).
+- **Four cells** in line with encoders 1-4: the page's parameters, each name over its ring with
+  the value inside. A bypassed stage's are dim.
+- **The hint line**, at the body's foot: what the next press does here (`hold VOICE + SELECT:
+  another`).
+- **Messages**, a band over the body's foot only while there is something to say: what waits for
+  the grid, what a question asks, what just happened (`REC at the grid  OK: now`, `back: the
+  take`), the take's last bar counted down in amber, a list's letters. It covers the hint and goes
+  by itself; one line of 33 characters, and the host tests fail on any text wider.
+- **The bottom bar: the keyboard**, always there. Left, the white keys: the key and scale, the
+  octave and the transpose (`C Ion +1/0`); the whole bar turns violet in half select. Right, the
+  black keys in three groups, each a letter on a chip and five cells: **M** the mutes (lit red when
+  muted), **st** the focused track's states (the one playing green, empty ones dim), **sc** the
+  scenes (the one on cyan, a waiting one blinking, empty ones dim).
 - **VOICE's page shows the set**: a strip of the five tracks under the module's name (each voice,
   its state or `mute`, what waits in cyan, its level; the focused one amber). `S2*`: played with
   since state 2 was kept; `S2+`: a state picked by hand, which scenes pass by.
 
 ## Sound
 
-- **Choose a module**: a stage button, then TYPE: the stage's modules, with what each does under
-  its name; **OK** loads the one shown. NO, a turn of 1-4 or any button but the keys calls it off.
+- **Choose a module**: on an empty stage, SELECT: the stage's modules, with what each does under
+  its name; **OK** loads the one shown (a stage with a module: hold it and turn SELECT, below). NO, a turn of 1-4 or any button but the keys calls it off.
   SOURCE and VOICE take what fits there; MIDI FX only MIDI effects (`MOD_F_MFX`); INSERT effects.
 - **Shape it**: encoders 1-4 turn the page shown. Page 1 of every VOICE is the module's four most
   playable knobs (`work/host/modcheck --page1` lists them). They accelerate: slowly a quarter
   step a detent, fast four; time knobs step evenly by ratio, so the short end isn't cramped.
-- **More pages**: press the stage again (up to five pages; a popover says `2/5` while you move).
-  A stage held + TYPE pages it both ways.
+- **More pages**: press the stage again (up to five pages; the row above the knobs names them, the
+  shown one lit, and the module's status word at its right).
+  SELECT pages it both ways, stopping at the ends (on a stage with no module SELECT chooses one,
+  and OK loads it).
+- **Another module**: hold the stage and turn SELECT; let go and the lit module loads. NO while
+  holding: nothing loads. OK while holding: it loads now and the list stays, to try the next one.
+  BACK takes a load back.
+- **Lists** (the modules, the songs, MIX's list, a sampler's SOURCE page): SELECT goes round
+  their ends. Turned fast it moves five rows a detent, and the first row (`-` in the module list)
+  stops the rest of that flick. Past a list's end its top shows again after a thin line, and
+  encoders 2-4 on MIX's list go round with it; in a short list only the numbered lines show
+  again, dimmer. The module list shows what the lit one does right under it, in the lit row's
+  highlight; the lit row opens third, rises a row a detent as you turn on (to the second) and
+  drops a row a detent as you turn back (to the fourth), so more of where you are going shows.
+  It marks the one
+  loaded (`> fm`: letting go or OK there loads nothing), shows at once on an empty stage, and
+  leaves out the modules on the shelf (docs/CURATION.md).
 - **Another stage's knobs without leaving this one (the peek)**: hold its button and turn 1-4;
   letting go comes back.
 - **Bypass**: hold a stage button and press OK (its LED blinks; MIX bypassed mutes). Again: back.
@@ -56,6 +96,9 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
 
 - **Play another track**: TRACKS held + its stage button (a tap; on either face). The panel, the keys and the screen are then
   its; each track keeps its own octave and transpose.
+  The page stays the stage you were on if the new track has it (or if it was empty on the track you
+  left: filling a stage track by track); otherwise it goes to VOICE (`T2 VOICE`). A song loaded or
+  cut to lands on VOICE too.
 - **Octave**: UP / DOWN (-2..+2). **Transpose**: TRACKS held + UP / DOWN.
 - **The keys** play from C3 (MIDI 48) into the source, and go out on USB MIDI too. They are notes
   unless a shift is held, whatever the face.
@@ -75,16 +118,23 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
   lit); PLAY (after a bar's count-in) or the first key starts the clock and the take.
   Playing, REC waits for the grid (`REC at the grid  OK: now`). On an empty SOURCE, REC loads a seq.
 - **End it**: REC again. A first take records until then and closes at the end of its bar: the
-  length follows, in whole bars, up to 64 steps, and it goes straight on as a dub over itself
-  (`T1 take: 16, dub  REC: replace`), as the looper does; REC twice quickly (a double tap) ends it
-  with no dub after. A new seq's `length`
-  reads `rec` (the take sets it); while recording it grows a bar at a time. Set a length first
-  and the take keeps it (it loops in it, as an overdub); a step written by hand sets 16.
-- **Add to it**: REC on a track with material is an overdub (`T1 REC: dub  REC: replace`):
-  what you play is added, nothing replaced. **REC once: replace** (`REC: replace`): the old steps
-  go as the playhead passes, what you play stays; REC again ends it on the grid. **REC twice
-  quickly (a double tap) ends a dub now**, and gives back what the first tap's replace took in
-  between: one tap acts from the moment it was pressed. Every take starts as a dub.
+  length follows, in whole bars, and it goes straight on as a dub over itself, as the looper does;
+  REC twice quickly (a double tap) ends it with no dub after. Left running, a first take stops by
+  itself at the most a track holds (seq 64 steps, seq2 128) and stops recording; its last bar
+  counts down in amber (`T1 LAST BAR: 4`, 3, 2, 1). A new seq's `length` reads `rec` (the take
+  sets it); while recording it grows a bar at a time. Set a length first and the take keeps it
+  (it loops in it); a step written by hand sets 16.
+- **Add to it**: REC on a track with material, playing: a **dub starts at once** (nothing played,
+  nothing changes, so it needn't wait); a **replace waits for the grid** (it wipes as it goes), and
+  a double tap starts it now. REC again ends a take on the grid, a double tap ends it now.
+- **Replace or dub**: **NO then REC** (NO held, REC pressed) flips how every take goes over a
+  loop, recording or not: **dub** adds what you play; **replace** wipes what passes, each pass,
+  until REC (`T1 REPLACING`). A flip mid-take changes it at once; the sliver NO wiped before REC
+  landed comes back. Not saved: every start is dub. A first take never goes on replacing.
+- **The REC circle** on the top bar, left of PLAY's state, always there: its colour is how REC writes
+  on the track (**blue**: overdub; **red**: replace, and always on an empty track, a first take;
+  grey: REC can't record here), its size when: **small** if you press REC, **large blinking**
+  pending, **large** recording. The roll's keys you play take the same colours.
 - **Knob moves**: while a seq's take records or dubs, turn any knob of the track's stages (not the
   level, pan or sends, which are MIX's) and the moves are kept, four points a step, and played back
   smoothly with the loop: the knob moves on the screen, a red dot by its name. Four knobs a track
@@ -93,12 +143,15 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
   last turn, then it glides back to the moves. **NO held + turn** that knob: its moves cleared (BACK
   brings them back). They live in the state (KEEP keeps them, a recall brings its own) and in the
   song; a new module in that slot drops its moves (BACK brings both back). On a looper or a
-  generator a turn while recording says `knob moves: seq only`.
+  generator a turn while recording says `knob moves: seq only`. **To see them**: MIX's list, the
+  `lanes` line: each knob with moves is a curve, seq's playhead under them; encoder 1 picks one, **NO**
+  deletes it (BACK brings it back).
 - **REC's LED**: lit, armed; playing, it lights on every beat and is dark for the rest of it: a
   short flash plays, about half the beat dubs, most of the beat records or replaces.
 - **Take it back**: TRACKS + NO (BACK) drops the last take; again, it comes back.
 - **Wipe while it plays**: NO held while recording wipes what passes; a key with it takes only that
-  note out. A tap of NO alone gives the wipe back.
+  note out. A tap of NO alone gives the wipe back. This is also how a track is cleared: hold NO
+  through a dub's whole loop (BACK brings it back).
 - **Keep what you just played, without having armed**: KEEP + REC: the last bars played on the
   track become its phrase (notes on seq, audio on a looper).
 - **Timing as played**: a note keeps how far off its step it was (up to half a step). seq's feel
@@ -111,6 +164,9 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
 - **seq's pages**: press SOURCE: the grid (sixteen steps a page, the playing one lit), then the
   edit page (encoder 1 the step, 2 its note, 3 its kind: rest, note, accent, slide, both, tie; 4 the
   length: up doubles and copies the steps on, down halves), then the feel.
+- **Step length** (`step len`, seq and melody): 4/1 to 1/32 in order of length, with the dotted ones
+  (1/2. 1/4. 1/8. 1/16.) and the triplets (1/2T 1/4T 1/8T 1/16T). A song from before keeps its
+  steps (its old `rate` is read into the new list).
 - **Step entry**: stopped, on the edit page, with REC lit: a key (or a chord, written as its last
   key is let go) writes the step under the cursor and moves on; encoder 1 forward is a rest, and
   with keys held, ties. With REC unlit the keys only sound (audition).
@@ -122,15 +178,14 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
 
 ## Generators
 
-- **A generator as the source**: SOURCE, TYPE to `melody`, `turing`, `euclid`, `arp`..., OK.
+- **A generator as the source**: SOURCE, SELECT to `melody`, `turing`, `euclid`, `arp`..., OK.
   `arp` and `euclid` play the keys held (latch them to free the hands).
-- **A processor of what you play**: MIDI FX, TYPE to `arp`, `chord`, `scale`, `metric`..., OK.
+- **A processor of what you play**: MIDI FX, SELECT to `arp`, `chord`, `scale`, `metric`..., OK.
 - **Up to three, in a chain**: MIDI FX again runs through its effect's pages, then on to the
-  next effect's, then to `+ add` (while there are fewer than three): TYPE there and OK adds one
-  after the others. They play in the order added (`scale>chord>arp` in the chain row's box, cut
-  to fit); TYPE to `-` takes the one shown out and the others close up. MIDI FX held + OK
-  bypasses the one shown (the title says `MIDI FX 2`), not the others; in the chain row its part is
-  dimmed and struck through.
+  next effect's, then to `+ add` (while there are fewer than three; SELECT pages there too): hold MIDI FX
+  and turn SELECT there, and letting go adds one after the others. They play in the order added (`scale>chord>arp` in the chain row's box, cut
+  to fit); MIDI FX held + SELECT to `-` takes the one shown out and the others close up. MIDI FX held + OK
+  bypasses the one shown, not the others; in the chain row its part is dimmed and struck through.
 - **In the song's key**: `melody`, `scale` and `chord` follow the set's key and mode unless given
   their own. A key change lands on the grid.
 - **In time**: generators have no tempo of their own; playing, they step on the song position;
@@ -138,20 +193,31 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
 
 ## Mixing
 
-- **The SET face** (tap TRACKS; its LED lit): the five buttons are the tracks (a tap mutes), the
-  encoders their levels (TYPE track 1, 1-4 tracks 2-5). The stage LEDs show the tracks that sound;
+- **The SET face**: TRACKS held, or latched by **tapping TRACKS twice** (its LED lit; one tap
+  goes back to SOUND, and one tap on SOUND only says `TRACKS twice: SET face`). Latched is TRACKS
+  held without holding it: the five buttons pick the tracks, the black keys are the grid (black
+  1-5 the tracks' mutes, 6-10 the states, 11-15 the scenes; the white keys still play), the
+  encoders the levels (SELECT track 1, 1-4 tracks 2-5). The stage LEDs show the tracks that sound;
   the focused track's flashes once a second, on 3/4 of it when it sounds, 1/4 when muted or empty.
-  TRACKS held from SOUND borrows the same for as long as it is held.
-- **Mute**: a track's button on the SET face; while playing it waits for the grid (it blinks); a
-  double tap: now. A manual mute override shows `MUTE+` or `on+` when it differs from the active
+- **Half select**: TRACKS held and a track's button **tapped twice** half-selects it; again, full.
+  Half, the black keys are the grid without holding TRACKS (as above) and the white keys play the
+  song's scale (in D Dorian the lowest is D, then E, F, ...; a root of F# or higher starts below the
+  lowest C, so each key stays within half an octave of its own pitch: in G the lowest C plays the G
+  under it, the fourth white key C); the page stays what you look at, and
+  the black keys' strip stays at the bottom. Picking another track keeps half. With no key, half
+  sets C major and says so. With TRACKS held or latched the white keys play the scale too. MIX's
+  list `keys` sets which you start in (full or half); the gesture lasts until the next start. Half
+  shows as the whole bottom bar in violet, and the track view's heads.
+- **Mute**: a track's black key (1-5) with TRACKS held or latched; while playing it waits for the
+  grid (it blinks); a double tap: now. A manual mute override shows `MUTE+` or `on+` when it differs from the active
   scene; launching a scene restores the scene's stored mutes, and KEEP + a scene stores what you hear.
 - **Solo**: SET face, a track held + OK. Again, or any mute press, ends it.
 - **A track's sound from the SET face**: a track held + 1-4 turns its VOICE's page 1.
 - **The track's MIX**: page 1 is `level`, `send A`, `send B`, `pan`. Press MIX again: **the list**:
-  TYPE moves the line, encoder 1 sets it and 2-4 the three below (numbered on the screen), the status line reads `i/n name: value`. A track's list:
+  SELECT moves the line, encoder 1 sets it and 2-4 the three below (numbered on the screen), the message band reads `i/n name: value`. A track's list:
   `voices` (a mono engine runs as 1-8 instances; a poly one plays no more than that), `bend`, its
   `swing` offset, `fade` (a mute fades over it), the stage levels (`src vel`, `voice`, `ins wet`,
-  `duck`), the **LFO** (`LFO to`, `amt`, `rate`, `wave`), the MIDI wiring (`in ch`, `midi out`,
+  `duck`), `lanes` (the knob moves, above), the **LFO** (`LFO to`, `amt`, `rate`, `wave`), the MIDI wiring (`in ch`, `midi out`,
   `out ch`, `program`) and the wheel and pressure (`wheel to`, `wheel amt`, `press to`, `press amt`).
 - **Aim the LFO**: turn the knob you want it on, then the list's `LFO to`: the first turn up from
   `none` offers that knob. `rate` is synced (64 bars to 1/16, triplets) or free; `wave` sine, tri,
@@ -159,9 +225,10 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
 
 ## The set: song, sends, master
 
-- **Go to the set**: TRACKS held + the focused track's button (again: out). Its five buttons:
-  SONG, SEND A, SEND B, INSERT, MIX.
-- **SONG**: TYPE chooses the song (OK loads it; the first entry is `a new song`; turned fast, five songs a
+- **Go to the set**: **TRACKS held + OK** (again, or a tap of TRACKS alone: out; TRACKS + any track's button also leaves,
+  to that track). It opens on SONG's first page: tempo and key at once. Its five buttons: SONG,
+  SEND A, SEND B, INSERT, MIX. (TRACKS + the focused track's button only says its name.)
+- **SONG**: SELECT chooses the song (OK loads it; the first entry is `a new song`; turned fast, five songs a
   detent, and a fast turn stops on `a new song`). Page 1 `tempo`,
   `key` (C to B, or `none`, a new song's: modules that follow the key hear C), `mode`, `grid` (when changes land: now, a beat, a bar, 2 or 4 bars); page 2 (feel and name)
   `swing`, `glide` (a scene moves there over that time), and the song's name, two words on encoders
@@ -169,7 +236,7 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
 - **The sends**: SEND A and SEND B take an effect each (a new song: reverb on A, delay on B),
   shared by every track; a track's send levels are on its MIX page 1. A send is a true send: the
   track stays as loud and a copy goes to the effect, which plays wet only.
-- **The master** (INSERT): two pages. The EQ (on all five knobs, its bands left to right: TYPE
+- **The master** (INSERT): two pages. The EQ (on all five knobs, its bands left to right: SELECT
   `low`, 1 `low x`, 2 `mid`, 3 `high x`, 4 `high`); then the dynamics, a pick page: encoder 1
   chooses a part, 2-4 set it: `comp` (`thresh`, `ratio`, `makeup`), `times` (`attack`, `release`,
   `drive`), `limiter` (`soft`, `soft rel`), `wall` (`ceiling`, `wall rel`), `master` (the master
@@ -210,44 +277,45 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
   **A scene holds the mix too**: each track's level, pan and sends A and B (not the master or the
   returns, which are the song's). Launching it sets them, with the glide if MIX `glide` is on, even
   on a muted or soloed track; a morph by hand moves them part way. Hands win after: a fader ridden
-  shows `Sc2*` in the title (when it fits) and a bar over the scene's cell on the `sc` strip, until
-  KEEP + the scene stores it, or the next launch sets it back.
-  The `T / st / sc` bar on SET (and whenever TRACKS or KEEP is held) shows empty (dim), used
-  (white), and active (lit) slots.
-- **Morph**: TRACKS and a scene key held, turn any encoder: every track the scene would change moves
-  toward it (`scene 3 40%  OK: take it`); letting go leaves it there, OK takes the scene, NO puts it back where it was.
+  shows a bar over the scene's cell on the bottom bar's `sc`, until KEEP + the scene stores it,
+  or the next launch sets it back. The bottom bar's `M / st / sc` show empty (dim), used (white)
+  and active (lit) slots, always.
+- **Morph**: a scene key held (TRACKS held or latched), turn any encoder: every track the scene would change moves
+  toward it (`scene 3 40%  OK: take it`); letting go leaves it there, OK alone takes the scene, NO puts it back where it was.
 - **Relaunch**: on the SET face, a track held + PLAY: its sequencers start again from their first
   step, on the grid.
 
 ## Songs
 
 - **Names, not numbers** (2026-11-25): a song is known by its name, two words from Shuttle's
-  lists, and the title bar shows its short form. Each short form is one song's. On SONG's
+  lists, and the top bar shows its short form. Each short form is one song's. On SONG's
   "feel & name" page each word's encoder offers ten words: the song's own first, then nine picked
   for that song (the same each visit); a pair another song has is passed over.
-- **Save**: KEEP. A song without a name gets the first free pair of its words first. It goes to
+- **Save**: **hold KEEP** (0.4 s; a tap only says `hold KEEP to save`, as KEEP is also the hand that
+  stores states, scenes and lists). On the song list the save comes as KEEP is let go (held there, it
+  shows the lists). **BACK** (TRACKS + NO) right after a save puts the file back as it was and leaves
+  your work as it is, unsaved (`back: FaWi as before the save`); again: saved. A song without a name gets the first free pair of its words first. It goes to
   `PATCH/<id>.CFG` (an id of eight hex digits, from a counter that only goes up; up to 1007 songs); a song with loops writes them to a USB stick (below). Playing, the music goes
   on: the song is kept at once in the unsaved work's copy (written without a gap), and its file
   is written when you stop (the flash's writes would stop the sound).
-- **The song list** (the set's SONG, TYPE; five lines of it on screen under SONG's knobs, each song
+- **The song list** (the set's SONG, SELECT; five lines of it on screen under SONG's knobs, each song
   with the letters of its lists, the one loaded marked `>`): in the order of the set's MIX list `order`: last loaded
   (the default), last saved, created (the newest first in each), or name. `a new song` is between
   the ends: one turn back from the song loaded. Each load and save stamps the song in
   `DATA/SONGS.IDX` (an index of the songs, written in place: no gap in the sound while playing; 
   Shuttle rebuilds it from the files if it is lost).
-- **Load**: the set's SONG, TYPE to it, OK. Stopped, it loads at once. Nothing loads without OK:
+- **Load**: the set's SONG, SELECT to it, OK. Stopped, it loads at once. Nothing loads without OK:
   the set on the unit may be unsaved.
 - **The second deck** (playing): OK loads the song **behind** the one you hear, in the time the
-  music leaves (`MeQu loading`, the title bar `>MeQu40%`, then `MeQu ready: OK cuts`); **OK again** cues the cut for the
+  music leaves (`MeQu loading`, the top bar `>MeQu40%`, then `MeQu ready: OK cuts`); **OK again** cues the cut for the
   grid (MIX `changes`), and NO calls it off. OK, OK at once: the cut waits for the first grid point after it is ready (`MeQu cued, 60%`; OK
   once more: now, with a short gap while the rest loads). The
   old song's engines fade over the last beat before the cut; its track inserts and sends ring on
   behind the new song, fed silence, until they are quiet (less when there is no room for them).
   A stop (PLAY) with a cut cued makes the cut: `stopped: MeQu loaded`, ready for PLAY.
-  After the cut the old song waits behind as it was: **TRACKS held + OK**, from any page, cuts back
-  (something queued: OK's "now" for it instead; pressed in the half second after a queued mute,
-  state or scene fired, it was late for that: `nothing waits`, no cut). A list playing loads its next song behind (not on a
-  detour: below).
+  After the cut the old song waits behind as it was: **BACK** (TRACKS held + NO), from any page,
+  cuts back on the grid, and BACK again cuts forth. A list playing loads its next song behind (not
+  on a detour: below).
 - **The cue setup** (encoders 1-3 in the background view, TRACKS held + PLAY, beside the entry
   scene and mutes; always on the set's list):
   `cut tempo` jump (the new song's own), transfer (the tempo playing), meet (the old song glides
@@ -258,17 +326,17 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
   key is `none`, so two songs in D, one left at `none`, don't shift). Remembered in SET.CFG.
 - **The background view**: **TRACKS held + PLAY** shows the song behind on the SET face, in plum
   (`BACKGROUND MeQu`). There TRACKS + a high black key picks the scene it comes in on (again: as
-  saved) and a track's button its entry mute; the song you hear is untouched. TRACKS held + PLAY
+  saved) and a track's low black key its entry mute; the song you hear is untouched. TRACKS held + PLAY
   again: out. The cut applies the entry and the view recolours: it is the song you hear now.
-- **A new song**: SONG, TYPE to `a new song`, OK: every track empty but the
+- **A new song**: SONG, SELECT to `a new song`, OK: every track empty but the
   sends. With unsaved changes the first OK asks (`FaWi unsaved: OK new, NO keep`); BACK
-  brings the song you left back as it was. Playing, it is a cut on the grid like any other (the old
-  song's tails ring on), at the tempo heard, and the panel lands on T1's VOICE to choose a sound
-  (`a new song: T1 VOICE`); OK again before the bar: now.
-- **A copy**: SONG, TYPE to `a new song`, **KEEP**: the song as you hear it (unsaved changes too) is
+  brings the song you left back as it was. The panel lands on T1's VOICE to choose a sound
+  (`a new song: T1 VOICE`). Playing, it is a cut on the grid like any other (the old
+  song's tails ring on), at the tempo heard; OK again before the bar: now.
+- **A copy**: SONG, SELECT to `a new song`, **KEEP** (held, let go): the song as you hear it (unsaved changes too) is
   saved as a new song with a name of its own (`copy of FaWi: Blue Kite`), and you go on with the
   copy; the song it came from keeps its file as last saved. Playing, it is written at the stop.
-- **The trash**: on the song list, TYPE to a song, then **NO held + KEEP**: it goes to the trash
+- **The trash**: on the song list, SELECT to a song, then **NO held + KEEP**: it goes to the trash
   (`AmFo to the trash  BACK: undo`; not the song loaded, nor one cued). It leaves the list at once
   and keeps its name; its file moves to `PATCH/TRASH/` when you stop (playing, a move would stop the
   sound). After `a new song` the list shows `trash: N`, then the songs in it (`x Amber Fox`): OK on
@@ -281,6 +349,16 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
   start Shuttle offers it back (OK); NO means "not now" and drops nothing: a saved song's work
   becomes its unsaved copy (`PATCH/<id>.UNS`), back as you left it when you next load that song
   (a song never saved: asked again next start). KEEP clears it.
+- **Powering off with unsaved changes** (the power button, auto-off, or a flat battery): the screen
+  asks `FaWi unsaved: hold KEEP saves` for 5 s. Hold KEEP to save; do nothing and it goes off, the
+  work kept in `RECOVER.CFG` as above.
+- **Auto off**: on batteries Shuttle powers off after 10 minutes untouched and silent, or an hour
+  untouched. On outside power (the jack, or a computer's USB) the set's list `auto off` says when:
+  `off`, `1 h`, `2 h`, `4 h` or `8 h` (at first) untouched, with 10 minutes silent. While a computer
+  has the unit as a USB device it never powers off by itself.
+- **The battery**: at its lowest reading (the top bar's cell red) a message says `battery low` (with unsaved
+  changes: `hold KEEP to save`), once a minute. After 10 minutes at that reading Shuttle powers off,
+  asking first as above.
 - **A song cut away from with unsaved changes** keeps them the same way, as its `.UNS`, written
   when you stop: loaded again, it comes back as you left it, marked unsaved (`FaWi: as left
   BACK: as saved`); KEEP makes it the song's file, BACK gives the song as saved and drops the copy
@@ -294,18 +372,17 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
     key puts the song playing in that list (a saved song: `KEEP+key: KEEP the song first`).
   - **NO held + a white key**: out of that list (`AmFo out of C`).
   - **TRACKS held + a white key**: the list shows only that list, in its order, numbered (`C 2/5
-    Amber Fox: OK loads`); the same again: all songs. An empty letter says so. The header's right
-    names what is shown (`all songs`, `list C`, or the list's name: `C Friday gig`). While TRACKS is
-    held there, the status line shows the 22 letters as the white keys under them: bright with
+    Amber Fox: OK loads`); the same again: all songs. An empty letter says so. While TRACKS is
+    held there, the message band shows the 22 letters as the white keys under them: bright with
     songs, dim without, cyan the list playing, underlined the one shown.
-  - **KEEP held + TYPE** (a list shown): the song moves a place in it a detent.
-  - **KEEP held**, nothing else yet: the status line shows the 22 letters as the white keys, bright
+  - **KEEP held + SELECT** (a list shown): the song moves a place in it a detent.
+  - **KEEP held**, nothing else yet: the message band shows the 22 letters as the white keys, bright
     the lists the song is in (so you see where a key would put it); with no saved song, it says so.
   - **Playing a list**: a song loaded (OK) from a list shown runs that list from there: `list C2/5
     next Blue Kite: OK`, and playing, the next is built behind, one press from the cut. A song loaded
     from all songs is a **detour**: the list waits (`list C2/5~ next Blue Kite: OK`, `~` a detour) and
     nothing is built behind, so the song you left stays behind; OK goes on with the list's next,
-    TRACKS held + OK (or BACK across a load) goes back to the song you left. Either way the list
+    BACK goes back to the song you left. Either way the list
     carries on as if the detour had not been. Another song of the same list loaded from it moves the
     place there. SHUTTLE.CFG keeps the list playing and its place (`L C 2`), so a restart resumes. The
     run ends after the list's last song, or with **NO** on SONG's list when nothing else waits
@@ -334,13 +411,13 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
 
 - **NO** calls off what is asked or waits. It never destroys anything.
 - **BACK** (TRACKS + NO): the last take, wipe, module swap, song load or store, undone; again,
-  forward. The status line says what BACK would undo, and again whenever TRACKS is held alone
+  forward. A message says what BACK would undo, and again whenever TRACKS is held alone
   (`NO: back T1's polysaw`, `NO: back to FaWi`). One step only: states, scenes and KEEP are
   for coming back on purpose.
 - **Panic**: NO held + OK: every note off, the drones quiet. From USB, CC 120 or 123 ends the notes
   but leaves the drones.
 - **After a crash** Shuttle starts again from its copy of the set (`the set is back after a
-  crash`); a module that crashed is left out and named, TYPE loads it again.
+  crash`); a module that crashed is left out and named, SELECT loads it again.
 - **Back to the launcher**: three power clicks; its first line, `< back to SHUTTLE.APP`, returns to
   the set as it was.
 
@@ -365,7 +442,7 @@ its own folder on the unit's disk, `SHUTTLE/`, and writes only in `SHUTTLE/DATA/
   page 2 `take`, `input`, `bars` (a free take's bars set the tempo), `from`; page 3 `start`.
 - **Bounce a track in place**: KEEP + the track's black key: from the next bar its sound is
   recorded; the same again ends it on a bar, and the track then plays the loop, its modules freed
-  (the cost line shows what is saved). A key group bounces onto its highest track. NO calls it off.
+  (the estimate's tick and the CPU strip show what is saved). A key group bounces onto its highest track. NO calls it off.
 - **Takes are clips**: a take is a state's value, so states and scenes launch it on the grid's bar.
 - **Saving loops**: takes live in RAM. KEEP writes each unsaved one to the USB stick as
   `SHUTTLE/DATA/LOOPS/Lnnnnn.WAV` (16-bit, 48 kHz, with Shuttle's header) and says `+ N loops`; without a
@@ -416,10 +493,12 @@ three sound tracks and two MIDI tracks stay fluid almost always, while four or f
 tracks with heavy engines can reach the ceiling. The bounce (KEEP + a track's black key) turns
 a track into audio in place, freeing what its engine and effects took.
 
-- **The cost line** under the title is what every track would take at its voice limit
-  (tools/bench.py's measurements), as a share of the audio block: green below 75 %, amber to 100 %,
-  red over. Choosing a VOICE says `room for N voices`.
-- **Over the budget**: a VOICE or INSERT that would take it past 75 % asks first: TYPE picks
+- **The estimate** is what every track would take at its voice limit (tools/bench.py's
+  measurements), as a share of the audio block: a tick along the top bar's foot, and the bar
+  yellow when it is over a block while what runs is fine. What really runs wins: the right side
+  strip shows the CPU now, and the bar turns orangey yellow from 65 %, reddy orange from 85 %, red
+  for a second after a late block or a cut (the screen's top bar, above). Choosing a VOICE says `room for N voices`.
+- **Over the budget**: a VOICE or INSERT that would take it past 75 % asks first: SELECT picks
   `limit` (the track's voices cut to what fits), `do it` or `cancel`; OK does it, NO cancels. A
   drone engine has no voices to give: only `do it` or `cancel`.
 - **The governor** ends a note when a block runs late or the panel gets no turn: on the track

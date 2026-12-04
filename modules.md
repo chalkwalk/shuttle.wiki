@@ -185,7 +185,7 @@ and in Shuttle, EFFECTS then TYPE until it shows `tremolo`. (Or copy the file to
   - **The record seam** (`record(mem, verb)`, optional; `docs/ux/PLAN.md` 2.4): a module that
     records sets `MOD_F_REC_NOTES` (a sequencer, on SOURCE) or `MOD_F_REC_AUDIO` (a looper, on
     VOICE) and gives `record`. Shuttle owns the record act: its REC button, the grid, the
-    count-in, the LED and the status line; it tells the module what to do and the module returns
+    count-in, the LED and the messages; it tells the module what to do and the module returns
     its state after (`MOD_RS_IDLE`, `ARMED`, `RECORDING`, `DUBBING`, with `MOD_RS_TAKE` or'd in
     while a take can be undone). The verbs: `MOD_REC_STATE` (only asks, every block: keep it
     cheap), `ARM` (waiting for the grid or PLAY), `START` (on the grid line: a first take on an
@@ -235,7 +235,7 @@ and in Shuttle, EFFECTS then TYPE until it shows `tremolo`. (Or copy the file to
     name (macro's model).
   - `cost(mem)` (optional): the share of the module's measured
     cost (COSTS.CFG) its current settings need, in thousandths; 0 or 1000: all of it. Shuttle's
-    cost line and over-budget prompt scale the table by it. `fm` reports the operators in use
+    estimate and over-budget prompt scale the table by it. `fm` reports the operators in use
     (1000, 770, 571, 325 for four to one, measured with `tools/scenarios/archive/fm_ops.py`). Measure
     the shares on the unit; don't guess them (PRINCIPLES §4).
   - `version`: yours, from 1 up (0: none). The name stays the module's identity;
@@ -255,10 +255,10 @@ and in Shuttle, EFFECTS then TYPE until it shows `tremolo`. (Or copy the file to
 ## The ABI: what stays
 
 A module says which version of `msdk/module.h` it was built for (`abi` in its descriptor):
-`MOD_ABI`, major.minor in one word (`0x200` is 2.0, `0x201` 2.1, `0x202` 2.2). The promise, for module authors:
+`MOD_ABI`, major.minor in one word (`0x200` is 2.0, `0x201` 2.1, `0x202` 2.2, `0x203` 2.3). The promise, for module authors:
 
 - **A module keeps working within its major.** Shuttle runs every module from `MOD_ABI_MIN`
-  to `MOD_ABI` (2.0 to 2.2 now) and refuses others with a reason on screen ("built for another
+  to `MOD_ABI` (2.0 to 2.3 now) and refuses others with a reason on screen ("built for another
   ABI"). A minor only **adds at the end** of `mod_desc`, `mod_host` and `mod_time`; nothing is
   moved, retyped or given a new meaning, so a module built for 2.0 keeps working on 2.1.
 - **The host reads nothing past where your descriptor ends.** Once `MOD_ABI` passes 2.0, every
@@ -276,6 +276,7 @@ A module says which version of `msdk/module.h` it was built for (`abi` in its de
 | 2.0 | ABI 16 as it was (below), with `mod_desc.button` replaced by `mod_desc.record` (the record seam) and `MOD_F_REC_NOTES`, `MOD_F_REC_AUDIO`; `MOD_BTN_*` and the record CCs (`MOD_CC_CLEAR`, `UNDO`, `EDIT`, `RUB`) gone |
 | 2.1 | `mod_desc.npicks`, `picks` (`struct mod_pick`, `MOD_PICK_ALL`): pick pages (2026-11-18) |
 | 2.2 | samples (2026-11-22, `docs/design/2026-11-22-sampler-design.md`): `mod_host.sample` (a source's audio, `struct mod_sample`, read-only, from Shuttle's pool) and `show` (the stretch being edited, for Shuttle to draw); `mod_desc.source` (a source changed: stop its voices) and `chop` (`MOD_CHOP_*`, the chop Shuttle runs); `MOD_F_SAMPLES` (Shuttle keeps the module's `MOD_SOURCES` sources and gives it a SOURCE page); the slice table's record in `sdk/slices.h` |
+| 2.3 | pictures (2026-12-02, `docs/design/2026-12-02-screen-v2-design.md`): `mod_desc.page_view` (a page's picture, `MOD_VIEW_*`: a kind Shuttle draws in its own look, or `MOD_VIEW_CANVAS`), `view` (the kind's data, `struct mod_view`, and a change number: unchanged, nothing redrawn) and `draw` (the canvas: `struct mod_canvas`'s rect, line and text on the body, clipped, a pixel budget a draw); colours only as `MOD_R_*` roles (what a colour means, never RGB), so a theme recolours every module; `msdk/modview.h` helps fill an envelope (`mod_view_adsr`, `mod_view_adsr_at`) and a change number (`mod_view_hash`); euclid, lanes and the env pages of polysaw, wavetable and macro use it. The canvas is drawn in bands of 16 rows from the foot up, each clipped, every band of a picture with the same `frame` (take what moves once a frame); it is given the keys held, the keyboard's lowest key and the song's `scale`; seq2's roll is one |
 
 **A sample module** (2.2, `MOD_F_SAMPLES`; `modules/sampler` is the first): Shuttle owns the
 audio. It keeps the module's `MOD_SOURCES` sources (WAVs from the stick, its own bounces and
@@ -305,7 +306,7 @@ Before 2.0 (the history: none of these loads now):
 | 12 | `mod_desc.npages`, `page_map`, `page_names`: the module's own pages |
 | 13 | `mod_desc.grid_first`, `grid_rows`, `grid_cols`: pages shown as a grid |
 | 14 | `mod_desc.status`: the parameter shown beside the stage's name |
-| 15 | `mod_desc.cost`: what the settings need, for the cost line |
+| 15 | `mod_desc.cost`: what the settings need, for the estimate |
 | 16 | `mod_param.flags` (hold, hidden, no glide, no state); `mod_desc.version`, `cost_m`; `save` and `load` (a block of the module's own in the song). Songs keep values by name (Shuttle's side: any ABI) |
 
 ## Building
