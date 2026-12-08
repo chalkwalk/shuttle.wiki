@@ -22,8 +22,7 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
   from 85 %; red for a second after a late block or the governor's cut. A tick along its foot
   marks the estimate.
 - **The track strip**, under it: a column a track, over its button: the track's level now (green,
-  amber near the top), a red line in its place when muted, the focused track framed white, a
-  latch a cyan edge along its top.
+  amber near the top), a red line in its place when muted, the focused track framed white.
 - **The chain row**: the focused track's five stages as boxes, each named by its module (`>` the
   focused stage, lit amber; cyan while SELECT chooses), one over each stage button.
 - **The side strips**, down the body's edges (not in track scope): on the left `M`, the master's
@@ -66,7 +65,7 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
 - **More pages**: press the stage again (up to five pages; the row above the knobs names them, the
   shown one lit, and the module's status word at its right).
   SELECT pages it both ways, stopping at the ends (on a stage with no module SELECT chooses one,
-  and OK loads it).
+  and OK loads it; a single TRACKS tap, beside OK, leaves the choice as it is).
 - **Another module**: hold the stage and turn SELECT; let go and the lit module loads. NO while
   holding: nothing loads. OK while holding: it loads now and the list stays, to try the next one.
   BACK takes a load back.
@@ -75,7 +74,8 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
   stops the rest of that flick. Past a list's end its top shows again after a thin line, and
   encoders 2-4 on MIX's list go round with it; in a short list only the numbered lines show
   again, dimmer. The module list shows what the lit one does right under it, in the lit row's
-  highlight; the lit row opens third, rises a row a detent as you turn on (to the second) and
+  highlight, then the memory it takes and what is left for the song's modules (`Takes 563 KB;
+  2.3 MB left.`, or `too big` when it won't fit), four lines at most; the lit row opens third, rises a row a detent as you turn on (to the second) and
   drops a row a detent as you turn back (to the fourth), so more of where you are going shows.
   It marks the one
   loaded (`> fm`: letting go or OK there loads nothing), shows at once on an empty stage, and
@@ -87,6 +87,13 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
   are drawn together while one is shown, the row the knobs turn lit, positive amber, negative cyan.
 - **Swapping while notes sound** keeps them: only that slot is made again; a new VOICE plays the
   held notes at once, a new SOURCE or MIDI FX gets the held keys. TRACKS + NO takes the swap back.
+- **A state keeps its modules**: which module each stage holds (all but the sends), with its
+  settings. Swapping a module changes the state you are in (`*`) until KEEP; the other states keep
+  theirs. Launching a state or a scene that holds another module switches to it at once, the notes
+  held going across; a glide switches it at the half. Every module the song's states hold is made
+  when the song loads (or behind, when it is cued), so a launch takes no new memory; with no room
+  left the launch says `no module room` and the module playing stays. TRACKS + NO right after a
+  swap brings the old module back.
 - **Freeze or hold** an effect (reverb's `freeze`, grains' `freeze`, delay's `hold`): a knob on its
   page.
 - **AUX IN as a track**: VOICE `aux` plays AUX IN (stereo) through `gain` and a 3-band tone: with
@@ -104,11 +111,23 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
   unless a shift is held, whatever the face.
 - **Two tracks from the keys (a key group)**: TRACKS held + the focused track's key held, tap
   others. The next focus (TRACKS + a track key) ends it, the keys following the focus again; the
-  focused track's own key only ends it (it doesn't open the set then).
-- **Latch**: keys held + OK. The chord plays on until the next; OK with nothing waiting lets it go.
-  The latch is the track's (or the group's); each state has its own. Not while the track records
-  (a latched key would record as held for ever). A muted track keeps its chord: a new one would
-  change it unheard. Stopping the transport makes a latch pending, back on the start.
+  focused track's own key only ends it (it doesn't open the set then). The strip over the stage
+  buttons frames the group: cyan a track in it, amber the focused one in it (white: the focus
+  alone).
+- **Hold a chord: the `hold` module** (in SOURCE; or in MIDI FX, holding what the stage before it
+  plays). It shows as a stage, saves with the song, and each state keeps its own chord and settings.
+  - **freeze** off, it **latches**: the first key after all were up starts a new chord, keys
+    pressed while others are held add to it, letting go changes nothing (16 notes at most).
+  - **freeze** on, the chord is locked: no key changes it. **pass** on, keys sound over it while
+    held; off, they are ignored. Turning freeze off with keys held makes them the chord (take it
+    over by hand); with none held, it stays.
+  - **restart** (on): a key on a note already sounding plays it again; off, it goes on. Only a key
+    restarts a note: turning a setting never does, and only what changes is played.
+  - Stopped, the chord is silent (keys still sound while held); started, it sounds again. To hold
+    a chord for `euclid` or `arp`, put `hold` in SOURCE and the arp in MIDI FX. A seq after `hold`
+    records what it plays.
+  - Songs made before `hold` had a latch (keys + OK); `tools/latch_to_hold.py SONG.CFG` turns
+    theirs into `hold`, frozen with pass on. keys + OK now does nothing.
 
 ## Recording
 
@@ -179,7 +198,7 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
 ## Generators
 
 - **A generator as the source**: SOURCE, SELECT to `melody`, `turing`, `euclid`, `arp`..., OK.
-  `arp` and `euclid` play the keys held (latch them to free the hands).
+  `arp` and `euclid` play the keys held (to free the hands, `hold` in SOURCE and them in MIDI FX).
 - **A processor of what you play**: MIDI FX, SELECT to `arp`, `chord`, `scale`, `metric`..., OK.
 - **Up to three, in a chain**: MIDI FX again runs through its effect's pages, then on to the
   next effect's, then to `+ add` (while there are fewer than three; SELECT pages there too): hold MIDI FX
@@ -208,6 +227,9 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
   sets C major and says so. With TRACKS held or latched the white keys play the scale too. MIX's
   list `keys` sets which you start in (full or half); the gesture lasts until the next start. Half
   shows as the whole bottom bar in violet, and the track view's heads.
+- **The keys' velocity**: the panel's keys sense none, so they play at the set's list `key vel`
+  (1-127, 100 at first; one of Shuttle's settings, for every song). A keyboard on USB MIDI plays its
+  own; `accent`, `metric` and `vary` (MIDI FX) shape velocity from the music.
 - **Mute**: a track's black key (1-5) with TRACKS held or latched; while playing it waits for the
   grid (it blinks); a double tap: now. A manual mute override shows `MUTE+` or `on+` when it differs from the active
   scene; launching a scene restores the scene's stored mutes, and KEEP + a scene stores what you hear.
@@ -259,8 +281,8 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
   one target (or TRACKS + NO + it): that one off. Stopped, everything is immediate.
 - **States** (the focused track's, five): TRACKS held + black keys 6-10 launch one; **KEEP + the
   key** stores the track there, switches to it, clears `*`, and marks `+` if it differs from the
-  active scene. A state holds every parameter of the track's modules, its levels, its bypasses, its
-  latch, its seq steps and its loop's take. An empty one starts as a copy of the one playing.
+  active scene. A state holds every parameter of the track's modules, its levels, its bypasses,
+  its seq steps (and a `hold`'s chord: it is parameters) and its loop's take. An empty one starts as a copy of the one playing.
   Switching only sets values, so nothing sounding stops. **A tweak reaches a state only by KEEP**:
   launching a state or scene (even the same one) recalls it as kept, and BACK brings the tweaks back.
   (A state never kept keeps what played.)
@@ -291,9 +313,11 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
   lists, and the top bar shows its short form. Each short form is one song's. On SONG's
   "feel & name" page each word's encoder offers ten words: the song's own first, then nine picked
   for that song (the same each visit); a pair another song has is passed over.
-- **Save**: **hold KEEP** (0.4 s; a tap only says `hold KEEP to save`, as KEEP is also the hand that
-  stores states, scenes and lists). On the song list the save comes as KEEP is let go (held there, it
-  shows the lists). **BACK** (TRACKS + NO) right after a save puts the file back as it was and leaves
+- **Save**: **hold KEEP and let go** (0.4 s or more: then the `*` after the song's name flashes and
+  the band says `let go: save, or a black key`; a tap only says `hold KEEP to save`). KEEP is also the
+  hand that stores states, scenes and lists: a key pressed while it is held, however late, keeps
+  that instead, and nothing is saved; with TRACKS held too it never saves. To back out after the
+  flash, press any other button (not NO first: NO held + KEEP throws the song away) before letting go. **BACK** (TRACKS + NO) right after a save puts the file back as it was and leaves
   your work as it is, unsaved (`back: FaWi as before the save`); again: saved. A song without a name gets the first free pair of its words first. It goes to
   `PATCH/<id>.CFG` (an id of eight hex digits, from a counter that only goes up; up to 1007 songs); a song with loops writes them to a USB stick (below). Playing, the music goes
   on: the song is kept at once in the unsaved work's copy (written without a gap), and its file
@@ -440,9 +464,18 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
 - **Take the last layer back**: TRACKS + NO (or the take being made, called off).
 - **Its knobs**: page 1 `length` (x1/2 to x4), `speed` (rev, x1/2, x1, x2), `feedback`, `keep`;
   page 2 `take`, `input`, `bars` (a free take's bars set the tempo), `from`; page 3 `start`.
-- **Bounce a track in place**: KEEP + the track's black key: from the next bar its sound is
-  recorded; the same again ends it on a bar, and the track then plays the loop, its modules freed
-  (the estimate's tick and the CPU strip show what is saved). A key group bounces onto its highest track. NO calls it off.
+- **Bounce a track in place**: KEEP + PLAY (the focused track) or KEEP + the track's black key:
+  from the next bar its sound is recorded; KEEP + PLAY (or any of its tracks' keys) ends it on a
+  bar, and the track then plays the loop, its modules freed (the estimate's tick and the CPU strip
+  show what is saved). A key group bounces onto its highest track, and so do keys held together
+  under KEEP (hold one, press the others, before the bar). Its tracks are framed red on the strip
+  while it runs. NO calls it off.
+- **Bounce onto another track**: while it records, KEEP + another track's key ends it there: the
+  loop goes on that track and the bounced tracks stay, muted, to bring back or tweak (a mute frees
+  most of their CPU). A track with a sound asks first: OK (or its key again) replaces it, NO goes on.
+- **A loop keeps its bars**: the loop's `phase` (on its page, beside `take`) is the bar it came in
+  on, so PLAY after a stop (back to bar 1) plays it against the same bars as before. Turn it to shift
+  the loop a bar at a time (`+1 bar`); the change lands on the next bar.
 - **Takes are clips**: a take is a state's value, so states and scenes launch it on the grid's bar.
 - **Saving loops**: takes live in RAM. KEEP writes each unsaved one to the USB stick as
   `SHUTTLE/DATA/LOOPS/Lnnnnn.WAV` (16-bit, 48 kHz, with Shuttle's header) and says `+ N loops`; without a
@@ -455,7 +488,7 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
   the SOURCE makes, `chain`: after the MIDI effect) on `out ch`; `program` sends a Program Change,
   and each state keeps its own. A track with nothing but a program is an outside synth's track.
 - **Clock**: the set's list. `clock` internal, USB MIDI (start and stop from the computer; ticks
-  lost read `LOST`) or SYNC IN (pulses on AUX IN's tip, a mono cable from a volca or the headphone jack of another ELZ_1; docs/hw/audio.md). `clk out`: MIDI clock, SYNC OUT pulses
+  lost read `LOST`) or SYNC IN (pulses on AUX IN's tip, a mono cable from a volca or the headphone jack of another ELZ_1). `clk out`: MIDI clock, SYNC OUT pulses
   on the headphone jack's left, or both.
 - **USB MIDI in**: channel n plays track n when it isn't focused; the focused track takes the rest
   (its `in ch`). `midi in` omni, a channel, or `MPE` (the lower zone: each note its own bend,
@@ -470,7 +503,7 @@ Every field has a fixed place; nothing moves or opens to push others aside. From
 - **USB gear** (the set's list `usb`: `comp` or `auto`): with no computer on the port it turns host
   and class-compliant USB-MIDI gear there is Shuttle's MIDI in and out (needs an OTG adapter).
 - **Who writes the USB disk** (`disk`: `comp` or `unit`): with `unit` the computer sees no medium
-  and KEEP works with the cable in. From the computer: `tools/disk.py [unit|computer]`.
+  and KEEP works with the cable in. From the computer: `hako disk [unit|computer]`.
 - **New modules**: copy `.MOD` files to `SHUTTLE/MODULES/` and eject; each slot keeps its module by name.
 - ** Shuttle on a USB stick** (2026-11-18): copy the `SHUTTLE/` folder to a stick and start it from the
   launcher's list (`SHUTTLE usb`). It then keeps to the stick: its modules and `GM.FNT`, and its songs
